@@ -1,0 +1,20 @@
+11# Secrets & Environment
+.env
+.env.local
+.vercel
+
+# Node / Build
+node_modules/
+dist/
+.vite/
+
+# Python (Export script venv)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
