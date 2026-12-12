@@ -66,6 +66,11 @@ export default function App() {
     setStorageMode(res.mode || 'browser-local');
   }, []);
 
+  const handleNavigate = useCallback((page) => {
+    setActivePage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   useEffect(() => {
     loadAllAssets();
     refreshHistory();
@@ -93,9 +98,9 @@ export default function App() {
     if (!assetsReady) return null;
     switch (activePage) {
       case 'home':
-        return <HomePage records={records} metadata={metadata} onNavigate={setActivePage} />;
+        return <HomePage records={records} metadata={metadata} onNavigate={handleNavigate} />;
       case 'overview':
-        return <OverviewDashboard records={records} metadata={metadata} onNavigate={setActivePage} />;
+        return <OverviewDashboard records={records} metadata={metadata} onNavigate={handleNavigate} />;
       case 'exploration':
         return <DataExploration records={records} />;
       case 'dataset':
@@ -111,7 +116,7 @@ export default function App() {
             metadata={metadata}
             modelsData={modelsData}
             onPredictionSaved={refreshHistory}
-            onNavigate={setActivePage}
+            onNavigate={handleNavigate}
           />
         );
       case 'insight':
@@ -131,7 +136,7 @@ export default function App() {
             history={history}
             storageMode={storageMode}
             onRefreshHistory={refreshHistory}
-            onNavigate={setActivePage}
+            onNavigate={handleNavigate}
           />
         );
       case 'reports':
@@ -158,7 +163,7 @@ export default function App() {
           />
         );
       default:
-        return <HomePage records={records} metadata={metadata} onNavigate={setActivePage} />;
+        return <HomePage records={records} metadata={metadata} onNavigate={handleNavigate} />;
     }
   };
 
@@ -172,7 +177,7 @@ export default function App() {
         <>
           <DashboardLayout
             activePage={activePage}
-            onNavigate={setActivePage}
+            onNavigate={handleNavigate}
             darkMode={darkMode}
             onToggleDarkMode={() => setDarkMode((d) => !d)}
             totalRows={records.length}

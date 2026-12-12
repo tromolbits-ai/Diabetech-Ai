@@ -156,6 +156,11 @@ export default function HomePage({ records, metadata, onNavigate }) {
           <div className="mt-7 flex flex-wrap items-center justify-start gap-2.5 sm:mt-9">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-navy-950/65 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
               <img
+                src="/images/logo-teknokrat.png"
+                alt="Universitas Teknokrat Indonesia"
+                className="h-4 w-4 rounded-full bg-white object-contain p-[1px]"
+              />
+              <img
                 src="/images/logo-icon.png"
                 alt="DIABETECH"
                 className="h-4 w-4 rounded-full bg-white object-contain"

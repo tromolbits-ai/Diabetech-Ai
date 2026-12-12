@@ -124,7 +124,7 @@ export default function DataVisualization({ records }) {
       </div>
 
       {tab === 'dist' && (
-        <div className="space-y-6">
+        <div key="dist" className="animate-page-enter space-y-6">
           <div className="grid gap-6 lg:grid-cols-2">
             <ChartCard title="Proporsi Outcome Diabetes" subtitle="Donut Chart kelas target" fileName="viz-outcome-donut.png">
               <div className="h-[270px]">
@@ -196,7 +196,7 @@ export default function DataVisualization({ records }) {
       )}
 
       {tab === 'segment' && (
-        <div className="space-y-6">
+        <div key="segment" className="animate-page-enter space-y-6">
           <div className="grid gap-6 lg:grid-cols-2">
             <ChartCard title="Box Plot: Glucose vs Outcome" caption="Rata-rata dan median Glucose Outcome 1 jauh lebih tinggi dibanding Outcome 0." fileName="viz-box-glucose.png">
               <BoxPlotChart boxplotData={gluBox} attributeName="Glucose" />
@@ -277,7 +277,7 @@ export default function DataVisualization({ records }) {
       )}
 
       {tab === 'multi' && (
-        <div className="space-y-6">
+        <div key="multi" className="animate-page-enter space-y-6">
           <div className="grid gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-soft dark:border-slate-800 dark:bg-[#0b172a] sm:grid-cols-2 lg:grid-cols-5">
             <div>
               <label className="text-xs font-semibold">Variabel Box Plot</label>
@@ -348,7 +348,7 @@ export default function DataVisualization({ records }) {
       )}
 
       {tab === 'corr' && (
-        <div className="space-y-6">
+        <div key="corr" className="animate-page-enter space-y-6">
           <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-soft dark:border-slate-800 dark:bg-[#0b172a]">
             <h3 className="mb-3 text-base font-bold text-navy-900 dark:text-white">
               Matriks Korelasi Pearson 9×9

@@ -175,7 +175,7 @@ export default function AIRiskPrediction({
       </div>
 
       {tab === 'single' && (
-        <>
+        <div key="single" className="animate-page-enter space-y-6">
           {/* Input Form */}
           <form
             onSubmit={handlePredict}
@@ -477,11 +477,11 @@ export default function AIRiskPrediction({
               </div>
             </>
           )}
-        </>
+        </div>
       )}
 
       {tab === 'batch' && (
-        <div className="space-y-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-[#0b172a]">
+        <div key="batch" className="animate-page-enter space-y-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-[#0b172a]">
           <div>
             <h2 className="text-base font-bold text-navy-900 dark:text-white">
               Skrining Batch CSV (Maks. 1.000 baris)

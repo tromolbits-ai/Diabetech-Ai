@@ -85,18 +85,23 @@ export default function DashboardLayout({
       {/* Top Reference-Style Navbar */}
       <header className="no-print sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-[#081224]/95">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6">
-          {/* Left: Logo + Web Name */}
+          {/* Left: Teknokrat Logo + Diabetech Logo + Web Name */}
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className="flex items-center gap-2.5 text-left transition hover:opacity-90"
+            className="flex items-center gap-2 text-left transition-all duration-200 hover:opacity-90"
           >
+            <img
+              src="/images/logo-teknokrat.png"
+              alt="Universitas Teknokrat Indonesia"
+              className="h-9 w-9 rounded-xl bg-white object-contain p-0.5 shadow-sm ring-1 ring-slate-200 dark:ring-slate-700"
+            />
             <img
               src="/images/logo-icon.png"
               alt="DIABETECH AI"
               className="h-9 w-9 rounded-xl bg-[#f7f7f7] object-contain p-0.5 shadow-sm ring-1 ring-slate-200 dark:ring-slate-700"
             />
-            <div className="flex items-center gap-1.5">
+            <div className="ml-0.5 flex items-center gap-1.5">
               <span className="text-base font-extrabold tracking-tight text-navy-900 dark:text-white">
                 Diabetech<span className="text-cyan-600 dark:text-cyan-400">AI</span>
               </span>
@@ -144,7 +149,7 @@ export default function DashboardLayout({
               </button>
 
               {moreOpen && (
-                <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-[#0b172a]">
+                <div className="animate-dropdown-open absolute right-0 mt-2 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-[#0b172a]">
                   {MORE_NAV.map((item) => {
                     const Icon = item.icon;
                     const isActive = activePage === item.id;
@@ -214,7 +219,7 @@ export default function DashboardLayout({
 
         {/* Mobile / Tablet Navigation Drawer */}
         {mobileOpen && (
-          <div className="border-t border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-[#081224] xl:hidden">
+          <div className="animate-dropdown-open border-t border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-[#081224] xl:hidden">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {ALL_NAV.map((item) => {
                 const Icon = item.icon;
@@ -245,7 +250,9 @@ export default function DashboardLayout({
 
       {/* Main Content */}
       {activePage === 'home' ? (
-        <main className="relative z-10 w-full">{children}</main>
+        <main key="home" className="animate-page-enter relative z-10 w-full">
+          {children}
+        </main>
       ) : (
         <main className="relative z-10 mx-auto w-full max-w-[1440px] p-4 sm:p-6">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200/80 bg-white/90 px-5 py-3.5 shadow-soft backdrop-blur-sm dark:border-slate-800 dark:bg-[#0b172a]/90">
@@ -265,12 +272,14 @@ export default function DashboardLayout({
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-cyan-400 hover:text-cyan-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+              className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-all duration-200 hover:border-cyan-400 hover:text-cyan-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
             >
               ← Kembali ke Dashboard Utama
             </button>
           </div>
-          <div className="animate-fade-up">{children}</div>
+          <div key={activePage} className="animate-page-enter">
+            {children}
+          </div>
         </main>
       )}
     </div>
